@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineMatch: 4th Grade Reading Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Heads Up Display (HUD) -->
+    <div id="hud" class="hidden">
+        <div class="hud-section">
+            <span class="icon">❤️</span>
+            <span id="hearts-display">❤️❤️❤️</span>
+        </div>
+        <div class="hud-section">
+            <span class="icon">💎</span>
+            <span id="xp-display">0 XP</span>
+        </div>
+        <div class="hud-section">
+            <span class="icon">🎒</span>
+            <span id="inventory-count">Inv: 0</span>
+        </div>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div id="main-menu" class="screen active">
+        <div class="title-container">
+            <h1>MINE MATCH</h1>
+            <p class="subtitle">Adventure awaits, Miner!</p>
+        </div>
+
+        <div class="menu-buttons">
+            <button id="btn-start" class="mc-btn">Start Mining</button>
+            <button id="btn-stats" class="mc-btn">My Inventory</button>
+        </div>
+
+        <div class="stats-preview">
+            <p>Streak: <span id="streak-val">0</span> Days</p>
+        </div>
+    </div>
+
+    <!-- Game Screen (The Mine) -->
+    <div id="game-view" class="screen">
+        <div class="header-bar">
+            <button id="btn-back-menu" class="mc-btn small">Menu</button>
+            <h2>Level: Surface</h2>
+            <button id="btn-craft" class="mc-btn small">Crafting Table</button>
+        </div>
+
+        <div id="mining-grid" class="grid-container">
+            <!-- Blocks will be generated here by JS -->
+        </div>
+    </div>
+
+    <!-- Crafting Screen (Sentence Building) -->
+    <div id="crafting-view" class="screen modal-overlay">
+        <div class="crafting-interface">
+            <div class="crafting-header">
+                <h2>Crafting Table</h2>
+                <button id="btn-close-craft" class="close-x">X</button>
+            </div>
+
+            <div class="crafting-workspace">
+                <p class="instruction">Arrange the blocks to make a correct sentence!</p>
+                <div id="sentence-drop-zone" class="drop-zone">
+                    <!-- Drop targets -->
+                </div>
+                <div id="sentence-source-zone" class="source-zone">
+                    <!-- Default scrambled words -->
+                </div>
+            </div>
+
+            <button id="btn-forge" class="mc-btn action">Forge Item!</button>
+        </div>
+    </div>
+
+    <!-- Book & Quill Screen (Writing) -->
+    <div id="writing-view" class="screen modal-overlay">
+        <div class="writing-interface">
+            <div class="writing-header">
+                <h2>Book & Quill</h2>
+                <button id="btn-close-book" class="close-x">X</button>
+            </div>
+            <div class="book-page">
+                <p id="writing-prompt">Write a sentence using the word: <strong>BENEVOLENT</strong></p>
+                <textarea id="writing-input" placeholder="Type here..."></textarea>
+            </div>
+            <button id="btn-sign" class="mc-btn action">Sign & Close</button>
+        </div>
+    </div>
+
+    <!-- Inventory Screen -->
+    <div id="inventory-view" class="screen">
+        <div class="header-bar">
+            <button id="btn-back-inv" class="mc-btn small">Back</button>
+            <h2>My Collection</h2>
+        </div>
+        <div id="inventory-grid" class="inventory-container">
+            <!-- Items go here -->
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+
+</html>

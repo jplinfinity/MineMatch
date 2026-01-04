@@ -106,7 +106,7 @@ export const miningEngine = {
                 // Check win condition
                 const allMatched = this.cards.every(c => c.element.classList.contains('matched'));
                 if (allMatched) {
-                    setTimeout(() => alert("Level Cleared! Mining Complete!"), 500);
+                    setTimeout(() => this.game.completeLevel(), 500);
                 }
             }, 500);
         } else {
@@ -114,6 +114,7 @@ export const miningEngine = {
             setTimeout(() => {
                 card1.element.classList.add('error');
                 card2.element.classList.add('error');
+                this.game.loseHeart(); // Deduct Heart
             }, 200);
 
             setTimeout(() => {

@@ -352,10 +352,13 @@ textarea {
     font-size: 0.6rem;
     color: #fff;
     cursor: pointer;
-    /* Maybe click to see definition? */
 }
 
 .inv-icon {
     font-size: 2rem;
     margin-bottom: 5px;
+}
+
+.shake {
+    animation: shake 0.4s;
 }

@@ -59,9 +59,67 @@ class GameController {
         SaveSystem.save(this.state);
     }
 
+    addHeart() {
+        if (this.state.hearts < 3) {
+            this.state.hearts++;
+            this.updateHUD();
+            SaveSystem.save(this.state);
+        }
+    }
+
+    loseHeart() {
+        this.state.hearts--;
+        this.updateHUD();
+
+        const heartsDisplay = document.getElementById('hearts-display');
+        heartsDisplay.classList.add('shake');
+        setTimeout(() => heartsDisplay.classList.remove('shake'), 400);
+
+        if (this.state.hearts <= 0) {
+            alert("Game Over! Try again level " + this.state.level);
+            // Reset hearts and restart level
+            this.state.hearts = 3;
+            miningEngine.startLevel();
+        }
+        SaveSystem.save(this.state);
+    }
+
+    completeLevel() {
+        alert("Level " + this.state.level + " Complete! XP +100");
+        this.addXP(100);
+
+        if (this.state.level >= 10) {
+            alert("CONGRATULATIONS! You are a Master Miner!");
+            this.state.level = 1; // Optional reset or stay at 10
+        } else {
+            this.state.level++;
+        }
+
+        // Restore one heart on level complete
+        this.addHeart();
+
+        SaveSystem.save(this.state);
+        miningEngine.startLevel();
+    }
+
     updateHUD() {
         document.getElementById('xp-display').textContent = `${this.state.xp} XP`;
         document.getElementById('inventory-count').textContent = `Inv: ${this.state.inventory.length}`;
+
+        // Render Hearts
+        let heartStr = '';
+        for (let i = 0; i < 3; i++) {
+            if (i < this.state.hearts) {
+                heartStr += '❤️';
+            } else {
+                heartStr += '🖤';
+            }
+        }
+        document.getElementById('hearts-display').textContent = heartStr;
+
+        // Update Level Display in Game View
+        const levelHeader = document.querySelector('#game-view h2');
+        if (levelHeader) levelHeader.textContent = `Level: ${this.state.level}`;
     }
 
     showInventory() {

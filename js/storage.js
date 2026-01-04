@@ -10,6 +10,8 @@ export const SaveSystem = {
             xp: 0,
             inventory: [],
             streak: 0,
+            level: 1,
+            hearts: 3,
             lastLogin: null
         };
     },
